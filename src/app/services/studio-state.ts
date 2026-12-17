@@ -25,6 +25,7 @@ import {
   selectLayerRange,
   toggleLayerSelection,
 } from '../core/layer-math';
+import { computeViewportFitZoom } from '../core/pwa-utils';
 import {
   AlignmentType,
   AutoCutoutOptions,
@@ -117,6 +118,12 @@ export class StudioState {
   readonly presets = CANVAS_PRESETS;
   readonly sampleAssets = SAMPLE_ASSETS;
 
+  constructor() {
+    if (this.isBrowser) {
+      this.fitZoomToViewport();
+    }
+  }
+
   getLayerWorkingCanvas(layerId: string): HTMLCanvasElement | null {
     return this.buffers.get(layerId)?.workingCanvas ?? null;
   }
@@ -173,9 +180,11 @@ export class StudioState {
   }
 
   fitZoomToViewport(): void {
-    const maxDim = Math.max(this.canvasWidth(), this.canvasHeight());
-    const ideal = Math.max(0.22, Math.min(1, 560 / maxDim));
-    this.zoom.set(Number(ideal.toFixed(2)));
+    const vw = this.isBrowser ? window.innerWidth : 1440;
+    const vh = this.isBrowser ? window.innerHeight : 900;
+    this.zoom.set(
+      computeViewportFitZoom(this.canvasWidth(), this.canvasHeight(), vw, vh),
+    );
   }
 
   setZoom(val: number): void {

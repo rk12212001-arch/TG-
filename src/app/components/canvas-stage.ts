@@ -72,11 +72,12 @@ type DragInteraction =
       <!-- Floating Selection Bar when layers are selected -->
       @if (studio.selectedLayers().length > 0) {
         <div
-          class="absolute top-3 left-1/2 -translate-x-1/2 z-20 bg-white border border-slate-200 rounded-xl shadow-sm px-3 py-1.5 flex items-center gap-2 max-w-[95%] overflow-x-auto"
+          class="absolute top-2.5 lg:top-3 left-1/2 -translate-x-1/2 z-20 bg-white border border-slate-200 rounded-xl shadow-sm px-2.5 lg:px-3 py-1.5 flex items-center gap-1.5 lg:gap-2 max-w-[96%]"
         >
           <span class="text-xs font-semibold text-slate-800 whitespace-nowrap tabular-nums">
             {{ studio.selectedLayers().length }}
-            {{ studio.selectedLayers().length === 1 ? 'layer' : 'layers' }} selected
+            <span class="hidden sm:inline">{{ studio.selectedLayers().length === 1 ? 'layer' : 'layers' }}</span>
+            selected
           </span>
 
           <span class="h-4 w-px bg-slate-200 shrink-0" aria-hidden="true"></span>
@@ -84,7 +85,7 @@ type DragInteraction =
           <button
             type="button"
             (click)="studio.removeBackgroundOnSelected()"
-            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold whitespace-nowrap transition-colors"
+            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold whitespace-nowrap transition-colors"
           >
             <mat-icon class="!text-[15px] !w-[15px] !h-[15px] leading-none">auto_fix_high</mat-icon>
             <span>Remove BG</span>
@@ -93,36 +94,41 @@ type DragInteraction =
           <button
             type="button"
             (click)="studio.alignSelected('center-h'); studio.alignSelected('center-v')"
-            class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-slate-700 hover:bg-slate-100 text-xs font-medium whitespace-nowrap transition-colors"
+            aria-label="Center selected layers on canvas"
+            title="Center on canvas"
+            class="inline-flex items-center gap-1 p-1.5 sm:px-2 sm:py-1 rounded-lg text-slate-700 hover:bg-slate-100 text-xs font-medium whitespace-nowrap transition-colors"
           >
-            <mat-icon class="!text-[15px] !w-[15px] !h-[15px] leading-none">center_focus_strong</mat-icon>
-            <span>Center</span>
+            <mat-icon class="!text-[16px] !w-[16px] !h-[16px] leading-none">center_focus_strong</mat-icon>
+            <span class="hidden sm:inline">Center</span>
           </button>
 
           <button
             type="button"
             (click)="studio.duplicateSelectedLayers()"
-            class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-slate-700 hover:bg-slate-100 text-xs font-medium whitespace-nowrap transition-colors"
+            aria-label="Duplicate selected layers"
+            title="Duplicate selected layers"
+            class="inline-flex items-center gap-1 p-1.5 sm:px-2 sm:py-1 rounded-lg text-slate-700 hover:bg-slate-100 text-xs font-medium whitespace-nowrap transition-colors"
           >
-            <mat-icon class="!text-[15px] !w-[15px] !h-[15px] leading-none">content_copy</mat-icon>
-            <span>Duplicate</span>
+            <mat-icon class="!text-[16px] !w-[16px] !h-[16px] leading-none">content_copy</mat-icon>
+            <span class="hidden sm:inline">Duplicate</span>
           </button>
 
           <button
             type="button"
             (click)="studio.deleteSelectedLayers()"
             aria-label="Delete selected layers from canvas"
-            class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-red-600 hover:bg-red-50 text-xs font-medium whitespace-nowrap transition-colors"
+            title="Delete selected layers"
+            class="inline-flex items-center gap-1 p-1.5 sm:px-2 sm:py-1 rounded-lg text-red-600 hover:bg-red-50 text-xs font-medium whitespace-nowrap transition-colors"
           >
-            <mat-icon class="!text-[15px] !w-[15px] !h-[15px] leading-none">delete_outline</mat-icon>
-            <span>Delete</span>
+            <mat-icon class="!text-[16px] !w-[16px] !h-[16px] leading-none">delete_outline</mat-icon>
+            <span class="hidden sm:inline">Delete</span>
           </button>
         </div>
       }
 
       <!-- Scrollable Viewport -->
       <div
-        class="flex-1 overflow-auto studio-scroll flex items-center justify-center p-8 lg:p-12"
+        class="flex-1 overflow-auto studio-scroll flex items-center justify-center p-3 sm:p-6 lg:p-12"
       >
         <div
           class="relative shrink-0 shadow-md border border-slate-300/80 transition-[box-shadow]"
@@ -198,7 +204,7 @@ type DragInteraction =
                 type="button"
                 aria-label="Rotate selection"
                 (pointerdown)="startRotate($event, box)"
-                class="pointer-events-auto absolute left-1/2 -translate-x-1/2 -top-9 w-4 h-4 rounded-full bg-white border-2 border-emerald-600 shadow-xs cursor-grab hover:scale-110 transition-transform"
+                class="pointer-events-auto absolute left-1/2 -translate-x-1/2 -top-9 w-5 h-5 lg:w-4 lg:h-4 rounded-full bg-white border-2 border-emerald-600 shadow-xs cursor-grab hover:scale-110 transition-transform touch-none"
               ></button>
 
               <!-- 4 Corner Resize Handles -->
@@ -206,25 +212,25 @@ type DragInteraction =
                 type="button"
                 aria-label="Resize top left"
                 (pointerdown)="startResize($event, 'nw', box)"
-                class="pointer-events-auto absolute -left-1.5 -top-1.5 w-3 h-3 rounded-xs bg-white border-2 border-emerald-600 cursor-nwse-resize"
+                class="pointer-events-auto absolute -left-2 -top-2 lg:-left-1.5 lg:-top-1.5 w-4 h-4 lg:w-3 lg:h-3 rounded-xs bg-white border-2 border-emerald-600 cursor-nwse-resize touch-none"
               ></button>
               <button
                 type="button"
                 aria-label="Resize top right"
                 (pointerdown)="startResize($event, 'ne', box)"
-                class="pointer-events-auto absolute -right-1.5 -top-1.5 w-3 h-3 rounded-xs bg-white border-2 border-emerald-600 cursor-nesw-resize"
+                class="pointer-events-auto absolute -right-2 -top-2 lg:-right-1.5 lg:-top-1.5 w-4 h-4 lg:w-3 lg:h-3 rounded-xs bg-white border-2 border-emerald-600 cursor-nesw-resize touch-none"
               ></button>
               <button
                 type="button"
                 aria-label="Resize bottom left"
                 (pointerdown)="startResize($event, 'sw', box)"
-                class="pointer-events-auto absolute -left-1.5 -bottom-1.5 w-3 h-3 rounded-xs bg-white border-2 border-emerald-600 cursor-nesw-resize"
+                class="pointer-events-auto absolute -left-2 -bottom-2 lg:-left-1.5 lg:-bottom-1.5 w-4 h-4 lg:w-3 lg:h-3 rounded-xs bg-white border-2 border-emerald-600 cursor-nesw-resize touch-none"
               ></button>
               <button
                 type="button"
                 aria-label="Resize bottom right"
                 (pointerdown)="startResize($event, 'se', box)"
-                class="pointer-events-auto absolute -right-1.5 -bottom-1.5 w-3 h-3 rounded-xs bg-white border-2 border-emerald-600 cursor-nwse-resize"
+                class="pointer-events-auto absolute -right-2 -bottom-2 lg:-right-1.5 lg:-bottom-1.5 w-4 h-4 lg:w-3 lg:h-3 rounded-xs bg-white border-2 border-emerald-600 cursor-nwse-resize touch-none"
               ></button>
             </div>
           }
@@ -257,22 +263,22 @@ type DragInteraction =
           <!-- Empty State Dropzone Overlay -->
           @if (studio.layers().length === 0) {
             <div
-              class="absolute inset-0 flex items-center justify-center p-6 bg-white/80 backdrop-blur-[1px]"
+              class="absolute inset-0 flex items-center justify-center p-4 sm:p-6 bg-white/85 backdrop-blur-[1px]"
             >
-              <div class="max-w-sm text-center">
-                <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center">
-                  <mat-icon class="!text-[26px] !w-[26px] !h-[26px] leading-none">cloud_upload</mat-icon>
+              <div class="max-w-xs sm:max-w-sm text-center">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 mx-auto mb-2.5 sm:mb-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center">
+                  <mat-icon class="!text-[24px] sm:!text-[26px] !w-[24px] sm:!w-[26px] !h-[24px] sm:!h-[26px] leading-none">cloud_upload</mat-icon>
                 </div>
-                <h1 class="text-base font-bold text-slate-900">
-                  Drop images to remove backgrounds
+                <h1 class="text-sm sm:text-base font-bold text-slate-900">
+                  Remove backgrounds &amp; layer photos
                 </h1>
-                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
-                  Add multiple layers, remove backgrounds to transparent for free, arrange freely, and export as PNG, WebP, JPEG, or SVG.
+                <p class="text-[11px] sm:text-xs text-slate-500 mt-1 leading-relaxed">
+                  Add multiple images from your phone or desktop, cut backgrounds transparent free, and export PNG, WebP, or SVG.
                 </p>
 
-                <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                <div class="mt-3.5 sm:mt-4 flex flex-wrap items-center justify-center gap-2">
                   <label
-                    class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer transition-colors"
+                    class="inline-flex items-center gap-1.5 min-h-[42px] px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer transition-colors"
                   >
                     <mat-icon class="!text-[17px] !w-[17px] !h-[17px] leading-none">upload_file</mat-icon>
                     <span>Browse Images</span>
@@ -288,7 +294,7 @@ type DragInteraction =
                   <button
                     type="button"
                     (click)="studio.loadStarterComposition()"
-                    class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold transition-colors"
+                    class="inline-flex items-center gap-1.5 min-h-[42px] px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold transition-colors"
                   >
                     <mat-icon class="!text-[17px] !w-[17px] !h-[17px] leading-none text-emerald-600">layers</mat-icon>
                     <span>Try 3-Layer Demo</span>
@@ -318,7 +324,7 @@ type DragInteraction =
       @if (studio.statusMessage()) {
         <div
           role="status"
-          class="absolute bottom-14 left-1/2 -translate-x-1/2 z-20 bg-slate-900 text-white text-xs font-medium px-3.5 py-2 rounded-lg shadow-md whitespace-nowrap"
+          class="absolute bottom-12 left-1/2 -translate-x-1/2 z-20 bg-slate-900 text-white text-xs font-medium px-3.5 py-2 rounded-lg shadow-md whitespace-nowrap max-w-[92%] truncate"
         >
           {{ studio.statusMessage() }}
         </div>
@@ -326,10 +332,10 @@ type DragInteraction =
 
       <!-- Bottom Viewport Controls (Backdrop + Zoom) -->
       <div
-        class="min-h-11 shrink-0 bg-white border-t border-slate-200 px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2"
+        class="h-10 lg:min-h-11 shrink-0 bg-white border-t border-slate-200 px-2.5 sm:px-4 flex items-center justify-between gap-2 overflow-x-auto studio-scroll"
       >
         <!-- Backdrop Mode Switcher -->
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1 shrink-0">
           <span class="text-[11px] font-medium text-slate-500 mr-1 hidden sm:inline">
             Backdrop:
           </span>
@@ -353,21 +359,21 @@ type DragInteraction =
         </div>
 
         <!-- Zoom Controls -->
-        <div class="flex items-center gap-1">
+        <div class="flex items-center gap-0.5 shrink-0">
           <button
             type="button"
-            (click)="studio.setZoom(studio.zoom() - 0.1)"
+            (click)="studio.setZoom(studio.zoom() - 0.08)"
             aria-label="Zoom out"
             class="p-1 rounded text-slate-600 hover:bg-slate-100 hover:text-slate-900"
           >
             <mat-icon class="!text-[17px] !w-[17px] !h-[17px] leading-none">remove</mat-icon>
           </button>
-          <span class="w-12 text-center text-xs font-mono text-slate-700 tabular-nums">
+          <span class="w-10 text-center text-[11px] font-mono text-slate-700 tabular-nums">
             {{ Math.round(studio.zoom() * 100) }}%
           </span>
           <button
             type="button"
-            (click)="studio.setZoom(studio.zoom() + 0.1)"
+            (click)="studio.setZoom(studio.zoom() + 0.08)"
             aria-label="Zoom in"
             class="p-1 rounded text-slate-600 hover:bg-slate-100 hover:text-slate-900"
           >
@@ -376,7 +382,7 @@ type DragInteraction =
           <button
             type="button"
             (click)="studio.fitZoomToViewport()"
-            class="ml-1 px-2 py-1 text-[11px] font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded transition-colors"
+            class="ml-0.5 px-2 py-1 text-[11px] font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded transition-colors"
           >
             Fit
           </button>

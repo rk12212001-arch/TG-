@@ -1,20 +1,25 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
 import { AdSettingsModal } from './components/ad-settings-modal';
 import { CanvasStage } from './components/canvas-stage';
 import { ExportModal } from './components/export-modal';
 import { InspectorPanel } from './components/inspector-panel';
+import { MobileStudioDock } from './components/mobile-studio-dock';
 import { ToolRail } from './components/tool-rail';
 import { TopBar } from './components/top-bar';
 import { AdManager } from './services/ad-manager';
+import { PwaManager } from './services/pwa-manager';
 import { StudioState } from './services/studio-state';
 
 @Component({
   selector: 'app-root',
   imports: [
+    MatIconModule,
     TopBar,
     ToolRail,
     CanvasStage,
     InspectorPanel,
+    MobileStudioDock,
     ExportModal,
     AdSettingsModal,
   ],
@@ -23,14 +28,26 @@ import { StudioState } from './services/studio-state';
     '(window:keydown)': 'onKeyDown($event)',
   },
   template: `
-    <div class="min-h-screen lg:h-screen flex flex-col bg-slate-50 text-slate-900 lg:overflow-hidden">
+    <div class="h-[100dvh] lg:h-screen flex flex-col bg-slate-50 text-slate-900 overflow-hidden">
       <app-top-bar />
 
+      @if (!pwa.isOnline()) {
+        <div
+          role="status"
+          class="bg-amber-50 border-b border-amber-200 px-3 py-1.5 text-xs font-medium text-amber-900 flex items-center justify-center gap-1.5 shrink-0"
+        >
+          <mat-icon class="!text-[15px] !w-[15px] !h-[15px] leading-none">wifi_off</mat-icon>
+          <span>Offline mode — background removal &amp; exports still work locally</span>
+        </div>
+      }
+
       <div class="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
-        <app-tool-rail />
-        <app-canvas-stage class="flex-1 min-w-0 min-h-[420px] lg:min-h-0 flex" />
-        <app-inspector-panel />
+        <app-tool-rail class="hidden lg:flex" />
+        <app-canvas-stage class="flex-1 min-w-0 min-h-0 flex" />
+        <app-inspector-panel class="hidden lg:flex" />
       </div>
+
+      <app-mobile-studio-dock class="lg:hidden" />
 
       <app-export-modal />
       <app-ad-settings-modal />
@@ -40,6 +57,7 @@ import { StudioState } from './services/studio-state';
 export class App {
   private readonly studio = inject(StudioState);
   private readonly adManager = inject(AdManager);
+  readonly pwa = inject(PwaManager);
 
   onKeyDown(event: KeyboardEvent): void {
     const target = event.target as HTMLElement | null;

@@ -249,28 +249,28 @@ import { StudioState } from '../services/studio-state';
           </div>
 
           <!-- Footer -->
-          <div class="px-5 py-4 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+          <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
             <button
               type="button"
               (click)="studio.copyPngToClipboard()"
-              class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg transition-colors whitespace-nowrap"
+              class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg transition-colors whitespace-nowrap"
             >
-              <mat-icon class="!text-[17px] !w-[17px] !h-[17px] leading-none">content_copy</mat-icon>
-              <span>Copy PNG</span>
+              <mat-icon class="!text-[16px] !w-[16px] !h-[16px] leading-none">content_copy</mat-icon>
+              <span>Copy<span class="hidden sm:inline"> PNG</span></span>
             </button>
 
-            <div class="flex items-center gap-2.5">
+            <div class="flex items-center gap-2">
               <button
                 type="button"
                 (click)="studio.isExportModalOpen.set(false)"
-                class="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors"
+                class="min-h-[40px] px-3 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 (click)="onDownload()"
-                class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors whitespace-nowrap"
+                class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 sm:px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors whitespace-nowrap"
               >
                 <mat-icon class="!text-[17px] !w-[17px] !h-[17px] leading-none">download</mat-icon>
                 <span>Download {{ format().toUpperCase() }}</span>

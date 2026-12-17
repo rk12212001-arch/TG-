@@ -1,28 +1,35 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { StudioState } from '../services/studio-state';
+import { PwaInstallButton } from './pwa-install-button';
 
 @Component({
   selector: 'app-top-bar',
-  imports: [MatIconModule],
+  imports: [MatIconModule, PwaInstallButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header
-      class="h-14 shrink-0 bg-white border-b border-slate-200 px-4 lg:px-6 flex items-center justify-between gap-8"
+      class="h-[52px] lg:h-14 shrink-0 bg-white border-b border-slate-200 px-3 lg:px-6 flex items-center justify-between gap-2 lg:gap-8"
     >
       <!-- Zone 1: Single-element brand wordmark -->
-      <div class="flex items-center shrink-0">
+      <div class="flex items-center gap-2 min-w-0 shrink-0">
+        <img
+          src="/icon.svg"
+          alt=""
+          class="w-7 h-7 rounded-lg shrink-0 lg:hidden"
+        />
         <span
-          class="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
+          class="text-base lg:text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
         >
-          ChromaCut Studio
+          <span class="lg:hidden">ChromaCut</span>
+          <span class="hidden lg:inline">ChromaCut Studio</span>
         </span>
       </div>
 
-      <!-- Zone 2: Concise single-line canvas & history controls -->
+      <!-- Zone 2: Concise single-line canvas & history controls (Desktop/Tablet) -->
       <nav
         aria-label="Canvas presets and history"
-        class="hidden md:flex items-center gap-5 min-w-0"
+        class="hidden lg:flex items-center gap-5 min-w-0"
       >
         @for (preset of studio.presets; track preset.id) {
           <button
@@ -74,15 +81,38 @@ import { StudioState } from '../services/studio-state';
         </div>
       </nav>
 
-      <!-- Zone 3: Primary CTA -->
-      <div class="flex items-center gap-3 shrink-0">
+      <!-- Zone 3: Mobile quick Undo/Redo + Install + Primary CTA -->
+      <div class="flex items-center gap-1.5 lg:gap-3 shrink-0">
+        <div class="flex lg:hidden items-center gap-0.5">
+          <button
+            type="button"
+            (click)="studio.undo()"
+            [disabled]="!studio.canUndo()"
+            aria-label="Undo last mobile action"
+            class="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none"
+          >
+            <mat-icon class="!text-[19px] !w-[19px] !h-[19px] leading-none">undo</mat-icon>
+          </button>
+          <button
+            type="button"
+            (click)="studio.redo()"
+            [disabled]="!studio.canRedo()"
+            aria-label="Redo last mobile action"
+            class="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none"
+          >
+            <mat-icon class="!text-[19px] !w-[19px] !h-[19px] leading-none">redo</mat-icon>
+          </button>
+        </div>
+
+        <app-pwa-install-button [compact]="true" />
+
         <button
           type="button"
           (click)="studio.isExportModalOpen.set(true)"
           [disabled]="studio.layers().length === 0"
-          class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+          class="inline-flex items-center gap-1.5 px-3 lg:px-4 min-h-[38px] lg:min-h-0 lg:py-2 text-xs lg:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
         >
-          <mat-icon class="!text-[18px] !w-[18px] !h-[18px] leading-none">download</mat-icon>
+          <mat-icon class="!text-[17px] lg:!text-[18px] !w-[17px] lg:!w-[18px] !h-[17px] lg:!h-[18px] leading-none">download</mat-icon>
           <span>Export</span>
         </button>
       </div>
