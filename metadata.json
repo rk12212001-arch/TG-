@@ -1,0 +1,6 @@
+{
+  "name": "ChromaCut Studio",
+  "description": "Free multi-layer image background remover and transparent compositor with drag-and-drop editing and multi-format export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
